@@ -1,6 +1,9 @@
 package kg.akahagroup.dnshop.model;
 
 import jakarta.persistence.*;
+import kg.akahagroup.dnshop.model.CartItem;
+
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -10,22 +13,21 @@ public class Cart {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @OneToMany
+    @OneToMany(cascade = CascadeType.ALL)
     @JoinColumn(name = "cart_id")
-    private List<Product> products;
+    private List<CartItem> items = new ArrayList<>();
 
-    public Cart() {
-    }
+    public Cart() {}
 
     public Long getId() {
         return id;
     }
 
-    public List<Product> getProducts() {
-        return products;
+    public List<CartItem> getItems() {
+        return items;
     }
 
-    public void setProducts(List<Product> products) {
-        this.products = products;
+    public void setItems(List<CartItem> items) {
+        this.items = items;
     }
 }

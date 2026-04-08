@@ -1,9 +1,7 @@
 package kg.akahagroup.dnshop.repository;
 
 import kg.akahagroup.dnshop.model.Product;
-import org.springframework.data.repository.CrudRepository;
-import org.springframework.stereotype.Repository;
+import org.springframework.data.jpa.repository.JpaRepository;
 
-@Repository
-public interface ProductRepository extends CrudRepository<Product,Integer> {
+public interface ProductRepository extends JpaRepository<Product, Long> {
 }
